@@ -163,7 +163,11 @@ public class EventServiceImpl implements EventService {
 
         eventStatsService.sendHit(request);
 
-        List<Event> events = eventRepository.findPublicEvents(text, categories, paid, effectiveStart, rangeEnd);
+        String searchPattern = (text != null && !text.isBlank())
+                ? "%" + text.toLowerCase() + "%"
+                : null;
+
+        List<Event> events = eventRepository.findPublicEvents(searchPattern, categories, paid, effectiveStart, rangeEnd);
         Map<Long, Long> confirmedMap = getConfirmedRequestsMap(events);
         Map<Long, Long> viewsMap = eventStatsService.getViewsMap(events);
 
