@@ -150,6 +150,7 @@ public class EventServiceImpl implements EventService {
         Event updated = eventRepository.save(event);
         return toFullDtosWithStats(List.of(updated)).get(0);
     }
+
     @Override
     public List<EventShortDto> getPublicEvents(String text, List<Long> categories, Boolean paid,
                                                LocalDateTime rangeStart, LocalDateTime rangeEnd,
