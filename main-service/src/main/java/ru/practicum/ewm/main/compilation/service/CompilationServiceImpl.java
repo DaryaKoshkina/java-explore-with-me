@@ -56,9 +56,7 @@ public class CompilationServiceImpl implements CompilationService {
     @Override
     @Transactional
     public void deleteCompilation(Long compId) {
-        if (!compilationRepository.existsById(compId)) {
-            throw new NotFoundException("Compilation with id=" + compId + " was not found");
-        }
+        log.info("Удаление подборки id={}", compId);
         compilationRepository.deleteById(compId);
     }
 

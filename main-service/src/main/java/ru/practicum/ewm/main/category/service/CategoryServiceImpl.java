@@ -35,9 +35,6 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     @Transactional
     public void deleteCategory(Long catId) {
-        if (!categoryRepository.existsById(catId)) {
-            throw new NotFoundException("Category with id=" + catId + " was not found");
-        }
         log.info("Удаление категории id={}", catId);
         categoryRepository.deleteById(catId);
     }
